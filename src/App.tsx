@@ -15,7 +15,8 @@ import Logs from "./pages/Logs";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import ProtectedRoute from "./components/ProtectedRoute";
-
+// 引入 i18n 配置
+import './i18n';
 const queryClient = new QueryClient();
 
 const App = () => (

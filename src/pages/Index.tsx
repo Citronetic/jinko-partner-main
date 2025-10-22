@@ -4,7 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import Dashboard from "@/components/Dashboard";
 import DateRangeSelector from "@/components/DateRangeSelector";
 import {getOverallMetrics, getVisibilityMetrics} from "@/api/monitoring/analyze.ts";
-
+import { useTranslation } from 'react-i18next';
 
 interface OverallMetrics {
     title: string;
@@ -15,7 +15,8 @@ interface OverallMetrics {
 }
 
 const Index = () => {
-  const [selectedDateRange, setSelectedDateRange] = useState("Last 7d");
+    const { t } = useTranslation();
+    const [selectedDateRange, setSelectedDateRange] = useState("Last 7d");
 
   // const overallMetrics = [
   //   { title: "Total Revenue", value: "€45,231", change: "+20.1%", changeType: "positive" as const, icon: "euro" as const },
@@ -47,7 +48,7 @@ const Index = () => {
   const filtersComponent = (
     <div className="flex flex-col sm:flex-row gap-4 mb-6">
       <div className="flex flex-col space-y-2">
-        <label className="text-sm font-medium text-gray-300">Date Range</label>
+        <label className="text-sm font-medium text-gray-300">{t('test')}</label>
         <DateRangeSelector
           selectedRange={selectedDateRange}
           onRangeChange={setSelectedDateRange}

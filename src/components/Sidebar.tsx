@@ -1,10 +1,12 @@
 import { Home, Eye, AtSign, CreditCard, Users, Bot, Share, TrendingUp, BarChart3, Activity, Target, Database } from "lucide-react";
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next"; // 导入 useTranslation 用于语言切换
 
 const Sidebar = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { i18n } = useTranslation(); // 获取 i18n 实例
 
   // Determine active item based on current route
   const getActiveItem = () => {
@@ -70,7 +72,10 @@ const Sidebar = () => {
       </li>
     );
   };
-
+  // 切换语言的处理函数
+  const handleLanguageChange = (lang: string) => {
+    i18n.changeLanguage(lang); // 切换语言
+  };
   return (
     <div className="w-64 border-r border-gray-800 flex flex-col" style={{ backgroundColor: '#080808' }}>
       {/* Logo Section */}
@@ -108,6 +113,20 @@ const Sidebar = () => {
           </ul>
         </div>
       </nav>
+      <div className="mt-auto p-4">
+        <button
+            onClick={() => handleLanguageChange('en')}
+            className="w-full px-4 py-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg"
+        >
+          English
+        </button>
+        <button
+            onClick={() => handleLanguageChange('zh')}
+            className="w-full px-4 py-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg mt-2"
+        >
+          中文
+        </button>
+      </div>
     </div>
   );
 };

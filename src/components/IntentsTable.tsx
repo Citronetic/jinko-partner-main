@@ -48,7 +48,7 @@ const IntentsTable = ({ selectedDateRange }: IntentsTableProps) => {
     };
 
     fetchData();
-  }, [selectedDateRange]); // ✅ 每次时间范围变化都会重新请求
+  }, [selectedDateRange]); // 每次时间范围变化都会重新请求
 
   const handleToggleIntent = (index: number) => {
     setExpandedIntent(expandedIntent === index ? null : index);

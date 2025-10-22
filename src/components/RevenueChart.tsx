@@ -19,30 +19,63 @@ interface BreakdownData {
 const RevenueChart = () => {
   const [viewMode, setViewMode] = useState("overall");
 
-  // const overallData = [
-  //   { name: "Mon", revenue: 4000 },
-  //   { name: "Tue", revenue: 3000 },
-  //   { name: "Wed", revenue: 5000 },
-  //   { name: "Thu", revenue: 4500 },
-  //   { name: "Fri", revenue: 6000 },
-  //   { name: "Sat", revenue: 5500 },
-  //   { name: "Sun", revenue: 7000 },
-  // ];
-  //
-  // const breakdownData = [
-  //   { name: "Mon", ChatGPT: 1800, Perplexity: 1500, Gemini: 700 },
-  //   { name: "Tue", ChatGPT: 1350, Perplexity: 1200, Gemini: 450 },
-  //   { name: "Wed", ChatGPT: 2250, Perplexity: 1800, Gemini: 950 },
-  //   { name: "Thu", ChatGPT: 2025, Perplexity: 1575, Gemini: 900 },
-  //   { name: "Fri", ChatGPT: 2700, Perplexity: 2100, Gemini: 1200 },
-  //   { name: "Sat", ChatGPT: 2475, Perplexity: 1925, Gemini: 1100 },
-  //   { name: "Sun", ChatGPT: 3150, Perplexity: 2450, Gemini: 1400 },
-  // ];
+  const overallData = [
+    { name: "1", revenue: 4000 },
+    { name: "2", revenue: 3000 },
+    { name: "3", revenue: 5000 },
+    { name: "4", revenue: 4500 },
+    { name: "5", revenue: 6000 },
+    { name: "6", revenue: 5500 },
+    { name: "7", revenue: 7000 },
+    { name: "8", revenue: 7000 },
+    { name: "9", revenue: 7000 },
+    { name: "10", revenue: 7000 },
+    { name: "1", revenue: 4000 },
+    { name: "2", revenue: 3000 },
+    { name: "3", revenue: 5000 },
+    { name: "4", revenue: 4500 },
+    { name: "5", revenue: 6000 },
+    { name: "6", revenue: 5500 },
+    { name: "7", revenue: 7000 },
+    { name: "8", revenue: 7000 },
+    { name: "9", revenue: 7000 },
+    { name: "10", revenue: 7000 },
+    { name: "1", revenue: 4000 },
+    { name: "2", revenue: 3000 },
+    { name: "3", revenue: 5000 },
+    { name: "4", revenue: 4500 },
+    { name: "5", revenue: 6000 },
+    { name: "6", revenue: 5500 },
+    { name: "7", revenue: 7000 },
+    { name: "8", revenue: 7000 },
+    { name: "9", revenue: 7000 },
+    { name: "10", revenue: 7000 },
+    { name: "1", revenue: 4000 },
+    { name: "2", revenue: 3000 },
+    { name: "3", revenue: 5000 },
+    { name: "4", revenue: 4500 },
+    { name: "5", revenue: 6000 },
+    { name: "6", revenue: 5500 },
+    { name: "7", revenue: 7000 },
+    { name: "8", revenue: 7000 },
+    { name: "9", revenue: 7000 },
+    { name: "10", revenue: 7000 },
+  ];
+
+  const breakdownData = [
+    { name: "Mon", ChatGPT: 1800, Perplexity: 1500, Gemini: 700 },
+    { name: "Tue", ChatGPT: 1350, Perplexity: 1200, Gemini: 450 },
+    { name: "Wed", ChatGPT: 2250, Perplexity: 1800, Gemini: 950 },
+    { name: "Thu", ChatGPT: 2025, Perplexity: 1575, Gemini: 900 },
+    { name: "Fri", ChatGPT: 2700, Perplexity: 2100, Gemini: 1200 },
+    { name: "Sat", ChatGPT: 2475, Perplexity: 1925, Gemini: 1100 },
+    { name: "Sun", ChatGPT: 3150, Perplexity: 2450, Gemini: 1400 },
+  ];
 
 
-  const [overallData, setOverallData] = useState<OverallData[]>([]);
+  const [overallDatas, setOverallData] = useState<OverallData[]>([]);
 
-  const [breakdownData, setBreakdownData] = useState<BreakdownData[]>([]);
+  const [breakdownDatas, setBreakdownData] = useState<BreakdownData[]>([]);
 
 
 
@@ -68,7 +101,7 @@ const RevenueChart = () => {
           <p className="text-white font-medium mb-2">{label}</p>
           {payload.map((entry: any, index: number) => (
             <p key={index} className="text-sm" style={{ color: entry.color }}>
-              {entry.dataKey}: €{entry.value.toLocaleString()}
+              {entry.dataKey}: {entry.value.toLocaleString()}
             </p>
           ))}
         </div>
@@ -109,11 +142,13 @@ const RevenueChart = () => {
               fontSize={12}
               axisLine={false}
               tickLine={false}
+              tickCount={40}  // 显示 40 个刻度
+              domain={['dataMin', 'dataMax']}  // 让 X 轴自动适应数据范围
             />
             <YAxis
               stroke="#9CA3AF"
               fontSize={12}
-              tickFormatter={(value) => `€${value.toLocaleString()}`}
+              tickFormatter={(value) => `${value.toLocaleString()}`}
               axisLine={false}
               tickLine={false}
             />

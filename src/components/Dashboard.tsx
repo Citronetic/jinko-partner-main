@@ -25,11 +25,11 @@ interface DashboardProps {
   filtersComponent?: React.ReactNode;
 }
 
-const Dashboard = ({ 
-  selectedDateRange, 
-  setSelectedDateRange, 
-  title, 
-  metrics = [], 
+const Dashboard = ({
+  selectedDateRange,
+  setSelectedDateRange,
+  title,
+  metrics = [],
   customContent,
   showDefaultCharts = true,
   filtersComponent
@@ -39,7 +39,7 @@ const Dashboard = ({
       <div className="flex justify-between items-center">
         <h1 className="text-3xl font-bold text-white">{title}</h1>
       </div>
-      
+
       {filtersComponent && (
         <div>
           {filtersComponent}
@@ -56,11 +56,14 @@ const Dashboard = ({
       {showDefaultCharts && (
         <div className="space-y-6">
           {/* Revenue Charts Row */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-1 gap-6">
             <RevenueChart />
+
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
             <ChannelRevenueChart />
           </div>
-          
           {/* Traffic Charts Row */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <TrafficChart />
